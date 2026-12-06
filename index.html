@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scam Shield: Detect, Explain &amp; Prevent Digital Scams</title>
+  <meta name="description" content="Paste any SMS, WhatsApp message, email, link or screenshot. Scam Shield scores the scam risk, explains every red flag in plain language, and tells you exactly what to do. Runs fully in your browser." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="brand"><span class="logo">🛡️</span> Scam Shield</div>
+      <div class="nav-links">
+        <a href="#checker">Check</a>
+        <a href="#learn">Scam types</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#help">Get help</a>
+      </div>
+    </nav>
+    <div class="hero-body">
+      <h1>Is this message a <span class="grad">scam</span>?</h1>
+      <p class="sub">Paste an SMS, WhatsApp message, email or link, or upload a screenshot. Scam Shield gives you a risk score, explains every red flag in plain language, and tells you what to do next.</p>
+      <div class="pills">
+        <span class="pill">🔒 100% private: runs in your browser</span>
+        <span class="pill">🇮🇳 Tuned for Indian scams: UPI, KYC, OTP, digital arrest</span>
+        <span class="pill">⚡ No sign-up, no API keys</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="checker" class="card checker">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="text" role="tab">💬 Message / Email</button>
+        <button class="tab" data-tab="link" role="tab">🔗 Link</button>
+        <button class="tab" data-tab="image" role="tab">🖼️ Screenshot</button>
+      </div>
+
+      <div class="tab-panel" data-panel="text">
+        <textarea id="input-text" rows="7" placeholder="Paste the suspicious message here… e.g. 'Dear customer your SBI account will be blocked today, update KYC at…'"></textarea>
+      </div>
+      <div class="tab-panel hidden" data-panel="link">
+        <input id="input-link" type="text" placeholder="Paste a link, e.g. http://sbi-kyc-update.xyz/login" />
+        <p class="hint">We check the address itself: look-alike brand names, shorteners, risky domain endings, raw IP addresses and more. We never open the link.</p>
+      </div>
+      <div class="tab-panel hidden" data-panel="image">
+        <label class="drop" id="drop">
+          <input id="input-image" type="file" accept="image/*" hidden />
+          <div class="drop-inner">
+            <div class="drop-icon">📷</div>
+            <div><strong>Drop a screenshot here</strong> or click to choose (you can also paste with Ctrl+V)</div>
+            <div class="hint">Text is read on your device with OCR. The image is never uploaded.</div>
+          </div>
+          <img id="preview" class="hidden" alt="Screenshot preview" />
+        </label>
+        <div id="ocr-status" class="hint"></div>
+      </div>
+
+      <div class="samples">
+        <span class="samples-label">Try a sample:</span>
+        <div id="samples"></div>
+      </div>
+
+      <div class="actions">
+        <button id="analyze" class="btn primary">Analyze for scams</button>
+        <button id="clear" class="btn ghost">Clear</button>
+      </div>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="card verdict-card">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 120 70" class="gauge">
+            <path d="M10 60 A50 50 0 0 1 110 60" class="gauge-bg" />
+            <path id="gauge-fill" d="M10 60 A50 50 0 0 1 110 60" class="gauge-fill" />
+          </svg>
+          <div class="gauge-num"><span id="score">0</span><small>/100</small></div>
+          <div class="gauge-label">Scam risk</div>
+        </div>
+        <div class="verdict-body">
+          <div id="verdict" class="verdict">—</div>
+          <p id="summary" class="summary"></p>
+          <div id="type-badges" class="badges"></div>
+          <div class="result-actions">
+            <button id="copy-report" class="btn small">📋 Copy safety report</button>
+            <a id="share-wa" class="btn small" target="_blank" rel="noopener">📲 Warn family on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>🔍 Where the red flags are</h3>
+          <div id="highlighted" class="highlighted"></div>
+          <p class="hint">Hover or tap a highlight to see why it's suspicious.</p>
+        </div>
+        <div class="card">
+          <h3>🚩 Red flags explained</h3>
+          <ul id="flags" class="flags"></ul>
+          <div id="safe-signals"></div>
+        </div>
+      </div>
+
+      <div id="url-card" class="card hidden">
+        <h3>🔗 Link forensics</h3>
+        <div id="urls"></div>
+      </div>
+
+      <div id="prevent-card" class="card">
+        <h3>🛡️ What you should do now</h3>
+        <div id="prevent"></div>
+      </div>
+
+      <div class="card ai-card">
+        <h3>🤖 How the AI decided</h3>
+        <p class="hint">Scam Shield combines an explainable rule engine (30+ scam patterns), link forensics, and a Naive Bayes text classifier trained on labelled Indian scam and genuine messages. The final score is a weighted combination, so every point of risk traces back to a reason above.</p>
+        <div id="ml-insight"></div>
+      </div>
+    </section>
+
+    <section id="help" class="card emergency">
+      <h2>🚨 Already lost money or shared details?</h2>
+      <div class="em-grid">
+        <a class="em" href="tel:1930"><strong>Call 1930</strong><span>National Cyber Crime Helpline. Call within the first hour to freeze the money trail.</span></a>
+        <a class="em" href="https://cybercrime.gov.in" target="_blank" rel="noopener"><strong>cybercrime.gov.in</strong><span>File an online complaint with screenshots and transaction IDs.</span></a>
+        <a class="em" href="https://sancharsaathi.gov.in" target="_blank" rel="noopener"><strong>Sanchar Saathi (Chakshu)</strong><span>Report fraud calls, SMS and WhatsApp numbers.</span></a>
+        <div class="em"><strong>Call your bank</strong><span>Block your card / UPI and ask for a fraud complaint number.</span></div>
+      </div>
+    </section>
+
+    <section id="learn">
+      <h2 class="section-title">Know the common scams</h2>
+      <div id="library" class="library"></div>
+    </section>
+
+    <section id="quiz" class="card quiz">
+      <h2>🎯 Scam or safe? Test yourself</h2>
+      <p class="hint">Prevention starts with spotting the signs. Read each message and decide.</p>
+      <div id="quiz-box"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for the hackathon challenge <strong>"AI Scam Shield: Detect, Explain &amp; Prevent Digital Scams"</strong>. Scam Shield gives guidance, not a guarantee. When in doubt, verify through official channels.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
