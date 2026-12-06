@@ -1,6 +1,6 @@
 # 🛡️ Scam Shield: Detect, Explain & Prevent Digital Scams
 
-**Live demo:** _LIVE_URL_
+**Live demo:** https://akhilraj0311.github.io/scam-shield/
 
 Paste any SMS, WhatsApp message, email or link, or upload a screenshot. Scam Shield:
 
@@ -78,7 +78,7 @@ tests/engine.test.js  Engine tests (node tests/engine.test.js)
 No build step.
 
 ```bash
-git clone _REPO_URL_
+git clone https://github.com/akhilraj0311/scam-shield
 cd scam-shield
 python3 -m http.server 8000   # then open http://localhost:8000
 node tests/engine.test.js     # run engine tests
